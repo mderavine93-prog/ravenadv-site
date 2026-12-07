@@ -86,7 +86,11 @@
     });
   });
 
-  /* Seasonal snow over the hero — first ~10 seconds after load only.
+  /* Seasonal greeting window: the snow and the holiday music below share
+     one 20 second window. */
+  var GREETING_MS = 20000;
+
+  /* Seasonal snow over the hero — first 20 seconds after load only.
      Lightweight canvas, non-interactive, no layout impact, then it fades
      out and removes itself. Skipped entirely for reduced motion. */
   var snowCanvas = document.getElementById('snow');
@@ -115,8 +119,8 @@
       if (stopped) return;
       if (!start) start = ts;
       var elapsed = ts - start;
-      if (elapsed > 10000) return stop();
-      if (elapsed > 7800) snowCanvas.style.opacity = '0';
+      if (elapsed > GREETING_MS) return stop();
+      if (elapsed > GREETING_MS - 2200) snowCanvas.style.opacity = '0';
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = '#ffffff';
       for (var i = 0; i < flakes.length; i++) {
@@ -147,6 +151,98 @@
       else if (!stopped && !raf) { raf = requestAnimationFrame(tick); }
     });
     raf = requestAnimationFrame(tick);
-    setTimeout(stop, 12500); /* hard stop, covers throttled tabs */
+    setTimeout(stop, GREETING_MS + 2500); /* hard stop, covers throttled tabs */
+
+    /* Holiday music: "Deck the Halls" instrumental, public domain.
+       Source: Wikimedia Commons, "McCaskey - Deck the hall with holly.ogg"
+       by Pracchia-78, released into the public domain (PD-self). The
+       J.P. McCaskey setting, instrumental guitar version, trimmed to
+       22 seconds with a fade out. Plays softly for the same greeting
+       window, timed from when playback actually starts. Browsers may
+       block autoplay with sound, so the first visitor interaction
+       (tap, click, key press or scroll) also starts it. If it never
+       starts, nothing plays. */
+    var music = new Audio('assets/deck-the-halls.mp3');
+    music.preload = 'auto';
+    music.volume = 0;
+    var MUSIC_VOL = 0.18;
+    var musicStarted = false, musicDone = false;
+    var musicFade = null, musicStopTimer = null;
+
+    var soundBtn = document.createElement('button');
+    soundBtn.type = 'button';
+    soundBtn.id = 'greeting-sound-toggle';
+    soundBtn.textContent = 'Sound on';
+    soundBtn.setAttribute('aria-label', 'Turn the holiday music off');
+    document.body.appendChild(soundBtn);
+
+    function musicFadeTo(target, ms, thenPause){
+      if (musicFade) clearInterval(musicFade);
+      var from = music.volume, steps = Math.max(1, Math.round(ms / 50)), i = 0;
+      musicFade = setInterval(function(){
+        i++;
+        music.volume = Math.min(1, Math.max(0, from + (target - from) * (i / steps)));
+        if (i >= steps) {
+          clearInterval(musicFade); musicFade = null;
+          if (thenPause) music.pause();
+        }
+      }, 50);
+    }
+    function dismissBtn(){
+      soundBtn.style.opacity = '0';
+      setTimeout(function(){
+        if (soundBtn.parentNode) soundBtn.parentNode.removeChild(soundBtn);
+      }, 700);
+    }
+    function finishMusic(){
+      musicDone = true;
+      soundBtn.textContent = 'Sound off';
+      soundBtn.setAttribute('aria-label', 'Holiday music is off');
+      setTimeout(dismissBtn, 2500);
+    }
+    function endMusic(){
+      if (musicDone) return;
+      if (musicStopTimer) { clearTimeout(musicStopTimer); musicStopTimer = null; }
+      disarmMusic();
+      musicFadeTo(0, 600, true);
+      finishMusic();
+    }
+    function startMusic(){
+      if (musicStarted || musicDone) return;
+      var p = music.play();
+      if (!p || !p.then) return;
+      p.then(function(){
+        if (musicDone) { music.pause(); return; }
+        musicStarted = true;
+        disarmMusic();
+        musicFadeTo(MUSIC_VOL, 1000, false);
+        musicStopTimer = setTimeout(function(){
+          musicFadeTo(0, 2000, true);
+          finishMusic();
+        }, GREETING_MS - 2000);
+      }, function(){ /* autoplay blocked: stay armed for first interaction */ });
+    }
+    function armMusic(){
+      document.addEventListener('pointerdown', startMusic);
+      document.addEventListener('keydown', startMusic);
+      document.addEventListener('scroll', startMusic, { passive: true });
+    }
+    function disarmMusic(){
+      document.removeEventListener('pointerdown', startMusic);
+      document.removeEventListener('keydown', startMusic);
+      document.removeEventListener('scroll', startMusic);
+    }
+    soundBtn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    soundBtn.addEventListener('click', function(){
+      if (musicDone) return;
+      if (musicStarted) { endMusic(); return; }
+      /* Not started yet (autoplay was blocked): turn the greeting off
+         so a later tap or scroll does not start it either. */
+      if (musicStopTimer) { clearTimeout(musicStopTimer); musicStopTimer = null; }
+      disarmMusic();
+      finishMusic();
+    });
+    armMusic();
+    startMusic();
   }
 })();
