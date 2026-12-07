@@ -1,5 +1,8 @@
+successfully downloaded text file (SHA: fa6f47830d5993c4c96894543113a4ca64665125)
 /* Raven Advance — shared stylesheet (rebuild 2026-12-07)
-   Full-bleed sections edge to edge; readable inner measure via .wrap */
+   Full-bleed sections edge to edge; .wrap spans the full viewport width
+   with generous responsive side padding; readable text measure is capped
+   per-element inside the full-width sections, never by centering .wrap */
 :root{
   --ink:#0b120d;--ink2:#2a332d;--mute:#5d6862;--line:#e4e8e3;
   --bg:#fafbf8;--paper:#fff;
@@ -14,7 +17,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink2);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.wrap{width:100%;padding:0 clamp(20px,6vw,96px)}
 h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;color:var(--ink);letter-spacing:-.025em;line-height:1.1;font-weight:600}
 h2{font-size:clamp(2rem,3.8vw,3rem)}
 h3{font-size:1.25rem}
@@ -216,7 +219,7 @@ form.note .btn{margin-top:22px;width:100%;justify-content:center}
 .postcard h3{font-size:1.3rem;line-height:1.25}
 .postcard p{color:var(--mute);font-size:.95rem;flex:1}
 .postcard .more{font-weight:600;color:var(--green);font-size:.92rem;display:inline-flex;gap:6px;align-items:center}
-article.post{max-width:780px;margin:0 auto}
+article.post{max-width:780px}
 article.post .meta{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
 article.post h1{font-size:clamp(2.1rem,4.4vw,3.2rem);margin-bottom:20px}
 article.post .standfirst{font-size:1.15rem;color:var(--mute);margin-bottom:36px}
