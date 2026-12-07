@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ravenadv.org/sitemap.xml
+Sitemap: https://ravenadv.biz/sitemap.xml
