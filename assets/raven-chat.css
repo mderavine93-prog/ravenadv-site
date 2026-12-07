@@ -4,39 +4,82 @@
 
 .rc-launcher,
 .rc-panel,
-.rc-flyer { font-family: inherit; box-sizing: border-box; }
-.rc-launcher *, .rc-panel *, .rc-flyer * { box-sizing: border-box; }
+.rc-flyer,
+.rc-perch,
+.rc-shadow,
+.rc-trail { font-family: inherit; box-sizing: border-box; }
+.rc-launcher *, .rc-panel *, .rc-flyer *, .rc-perch * { box-sizing: border-box; }
 
-/* ---------- Flying raven (entrance) ---------- */
-.rc-flyer {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  width: 118px;
-  height: 92px;
-  z-index: 99998;
-  pointer-events: none;
-  opacity: 0;
-  animation: rc-swoop 1.7s cubic-bezier(.45,.05,.35,1) forwards;
-}
-.rc-flyer svg { width: 100%; height: 100%; display: block; overflow: visible; }
-@keyframes rc-swoop {
-  0%   { transform: translate(-74vw, -80vh) rotate(16deg) scale(1.3); opacity: 0; }
-  10%  { opacity: 1; }
-  42%  { transform: translate(-40vw, -34vh) rotate(-7deg) scale(1.08); }
-  72%  { transform: translate(-13vw, -9vh) rotate(7deg) scale(.94); }
-  100% { transform: translate(0, 0) rotate(0deg) scale(.82); opacity: 1; }
-}
-.rc-bird-body, .rc-bird-head { fill: #12263f; }
+/* ---------- The raven: articulated parts ----------
+   One SVG, grouped parts. Wings hinge at the shoulder, head at the neck,
+   tail at its base, legs at the hip (transform-box: fill-box). The folded
+   pose below is the resting/perched pose; the flyer bird is driven by JS
+   inline transforms, the perched bird by the idle animations further down. */
+.rc-bird-body, .rc-bird-head, .rc-bird-hackle, .rc-bird-tail { fill: #12263f; }
+.rc-bird-tail2 { fill: #1a3355; }
+.rc-bird-belly { fill: #0b1828; opacity: .55; }
 .rc-bird-wing { fill: #1d3a5f; }
+.rc-bird-wingfar { fill: #101f33; }
+.rc-bird-featherline { fill: none; stroke: #0e1a2b; stroke-width: 1.4; opacity: .45; stroke-linecap: round; }
+.rc-bird-goldedge { fill: none; stroke: #c9a45c; stroke-width: 2; opacity: .8; stroke-linecap: round; }
 .rc-bird-beak { fill: #c9a45c; }
 .rc-bird-eye  { fill: #c9a45c; }
-.rc-wing-near, .rc-wing-far { transform-box: fill-box; }
-.rc-wing-near { transform-origin: 85% 90%; animation: rc-flap .34s ease-in-out infinite alternate; }
-.rc-wing-far  { transform-origin: 15% 90%; animation: rc-flap .34s ease-in-out infinite alternate-reverse; }
-@keyframes rc-flap {
-  from { transform: rotate(16deg); }
-  to   { transform: rotate(-22deg); }
+.rc-bird-eyeshine { fill: #ffffff; opacity: .85; }
+.rc-bird-leg { fill: none; stroke: #c9a45c; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.rc-p-wingnear { transform-box: fill-box; transform-origin: 100% 75%; transform: rotate(-52deg); }
+.rc-p-wingfar  { transform-box: fill-box; transform-origin: 100% 78%; transform: rotate(-48deg); }
+.rc-p-tail { transform-box: fill-box; transform-origin: 100% 47%; }
+.rc-p-head { transform-box: fill-box; transform-origin: 6% 63%; }
+.rc-p-eye  { transform-box: fill-box; transform-origin: 50% 50%; }
+.rc-p-legs { transform-box: fill-box; transform-origin: 50% 4%; transform: rotate(66deg); }
+.rc-p-core { transform-box: fill-box; transform-origin: 50% 92%; }
+.rc-avatar .rc-p-legs, .rc-mini .rc-p-legs { display: none; }
+
+/* ---------- Flying raven (entrance) ----------
+   Position, bank, scale and every body part are set per-frame by JS
+   (requestAnimationFrame timeline); CSS only provides the stage. */
+.rc-flyer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 72px;
+  z-index: 100000;
+  pointer-events: none;
+  opacity: 0;
+}
+.rc-flyer svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.rc-flyer-move { width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; }
+.rc-flyer-face { width: 100%; height: 100%; transition: transform .22s ease; }
+.rc-flyer-face.rc-face-left { transform: scaleX(-1); }
+
+/* Ground shadow tracking the bird along the bottom of the viewport */
+.rc-shadow {
+  position: fixed;
+  left: 0;
+  bottom: 10px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(14,26,43,.5), rgba(14,26,43,0) 68%);
+  z-index: 99996;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+/* Gold sparkle / feather-dust trail */
+.rc-trail { position: fixed; inset: 0; z-index: 99998; pointer-events: none; overflow: hidden; }
+.rc-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f2e2ac, #c9a45c);
+  opacity: .95;
+  animation-name: rc-sparkfall;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+@keyframes rc-sparkfall {
+  to { transform: translate(var(--dx, 0px), var(--dy, 40px)) rotate(140deg) scale(.35); opacity: 0; }
 }
 
 /* ---------- Launcher button ---------- */
@@ -60,19 +103,7 @@
 }
 .rc-launcher:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 14px 32px rgba(14,26,43,.5); }
 .rc-launcher:focus-visible { outline: 3px solid #c9a45c; outline-offset: 3px; }
-.rc-launcher svg { width: 40px; height: 32px; display: block; }
-.rc-launcher .rc-bird-body, .rc-launcher .rc-bird-head { fill: #faf6ee; }
-.rc-launcher .rc-bird-wing { fill: #c9a45c; }
-.rc-launcher .rc-bird-beak { fill: #c9a45c; }
-.rc-launcher .rc-bird-eye  { fill: #0e1a2b; }
-.rc-launcher .rc-wing-near, .rc-launcher .rc-wing-far { animation: none; }
 .rc-launcher.rc-hidden { opacity: 0; pointer-events: none; transform: scale(.7); }
-.rc-launcher.rc-land { animation: rc-land .45s ease; }
-@keyframes rc-land {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.14); }
-  100% { transform: scale(1); }
-}
 .rc-launcher .rc-dot {
   position: absolute;
   top: 2px; right: 2px;
@@ -333,10 +364,115 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .rc-flyer { display: none !important; }
+  .rc-flyer, .rc-shadow, .rc-trail { display: none !important; }
+  .rc-perch { transition: none; }
+  .rc-perch * { animation: none !important; }
   .rc-panel { transition: none; }
   .rc-row { animation: none; }
   .rc-msgs { scroll-behavior: auto; }
-  .rc-wing-near, .rc-wing-far { animation: none; }
   .rc-typing span { animation: none; }
 }
+
+/* ---------- Perched raven (idle life) ----------
+   The same bird, living on the launcher button or on the panel's top
+   corner. Continuous micro-life is pure CSS; bigger moves (stretch,
+   hop) are classes the JS adds every ~12-20s. */
+.rc-perch {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 84px;
+  height: 63px;
+  z-index: 100001;
+  pointer-events: none;
+  transition: left .55s cubic-bezier(.35,.75,.3,1), top .55s cubic-bezier(.35,.75,.3,1), opacity .3s ease;
+}
+.rc-perch.rc-notrans { transition: none !important; }
+.rc-perch-hidden { opacity: 0; visibility: hidden; }
+.rc-perch svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.rc-perch .rc-p-legs { transform: rotate(0deg); } /* standing on the perch */
+.rc-perch .rc-p-core { animation: rc-breathe 2.8s ease-in-out infinite; }
+.rc-perch .rc-p-head { animation: rc-headlife 9.5s ease-in-out infinite; }
+.rc-perch .rc-p-eye  { animation: rc-blink 4.4s linear infinite; }
+.rc-perch .rc-p-tail { animation: rc-tailflick 7.5s ease-in-out infinite; }
+.rc-perch.rc-stretch .rc-p-wingnear { animation: rc-stretchwing 1.15s ease-in-out; }
+.rc-perch.rc-stretch .rc-p-wingfar  { animation: rc-stretchwingfar 1.15s ease-in-out; }
+.rc-perch.rc-flutter .rc-p-wingnear { animation: rc-flutter .55s ease; }
+.rc-perch.rc-hopmove  { animation: rc-hopmove .62s ease; }
+.rc-perch.rc-hoparc   { animation: rc-hoparc .55s ease; }
+.rc-perch.rc-loopback { animation: rc-loopback .85s ease-in-out; }
+.rc-perch.rc-landbounce { animation: rc-landbounce .5s ease; }
+.rc-perch.rc-paused, .rc-perch.rc-paused * { animation-play-state: paused !important; }
+@keyframes rc-breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.015,1.032); } }
+@keyframes rc-headlife {
+  0%,26% { transform: rotate(0deg); }
+  34%,44% { transform: rotate(-8deg); }
+  52% { transform: rotate(0deg); }
+  68%,76% { transform: rotate(6deg); }
+  84%,100% { transform: rotate(0deg); }
+}
+@keyframes rc-blink { 0%,92%,100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+@keyframes rc-tailflick {
+  0%,55%,100% { transform: rotate(0deg); }
+  60% { transform: rotate(-9deg); }
+  64% { transform: rotate(3deg); }
+  68% { transform: rotate(0deg); }
+}
+@keyframes rc-stretchwing {
+  0% { transform: rotate(-52deg); }
+  38% { transform: rotate(24deg); }
+  62% { transform: rotate(15deg); }
+  100% { transform: rotate(-52deg); }
+}
+@keyframes rc-stretchwingfar {
+  0% { transform: rotate(-48deg); }
+  38% { transform: rotate(8deg); }
+  62% { transform: rotate(2deg); }
+  100% { transform: rotate(-48deg); }
+}
+@keyframes rc-flutter {
+  0% { transform: rotate(-52deg); }
+  30% { transform: rotate(8deg); }
+  55% { transform: rotate(-24deg); }
+  78% { transform: rotate(2deg); }
+  100% { transform: rotate(-52deg); }
+}
+@keyframes rc-hopmove { 0% { transform: translateY(0); } 35% { transform: translateY(-13px); } 68% { transform: translateY(1px); } 100% { transform: translateY(0); } }
+@keyframes rc-hoparc { 0% { transform: translateY(0); } 45% { transform: translateY(-18px); } 100% { transform: translateY(0); } }
+@keyframes rc-loopback {
+  0% { transform: translate(0,0) rotate(0deg); }
+  30% { transform: translate(-14px,-30px) rotate(-7deg); }
+  55% { transform: translate(-32px,-36px) rotate(4deg); }
+  80% { transform: translate(-26px,-8px) rotate(0deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes rc-landbounce { 0% { transform: translateY(0); } 35% { transform: translateY(3px); } 62% { transform: translateY(-2.5px); } 100% { transform: translateY(0); } }
+
+/* "Hi there!" bubble that pops as the raven lands */
+.rc-hi {
+  position: absolute;
+  left: 54%;
+  bottom: 88%;
+  background: #ffffff;
+  color: #0e1a2b;
+  border: 1.5px solid #c9a45c;
+  padding: 5px 11px;
+  border-radius: 13px 13px 13px 3px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(14,26,43,.28);
+  opacity: 0;
+  transform: scale(.5) translateY(5px);
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+.rc-perch.rc-hi-show .rc-hi { animation: rc-bubblepop .38s cubic-bezier(.2,1.4,.4,1) forwards; }
+.rc-perch.rc-hi-hide .rc-hi { animation: rc-bubbleout .24s ease forwards; }
+@keyframes rc-bubblepop {
+  0% { opacity: 0; transform: scale(.5) translateY(5px); }
+  70% { opacity: 1; transform: scale(1.07) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes rc-bubbleout { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.7) translateY(3px); } }
