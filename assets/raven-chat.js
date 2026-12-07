@@ -16,29 +16,118 @@
   var BIRD =
     '<svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">' +
       '<g class="rc-p-tail">' +
-        '<path class="rc-bird-tail" d="M57 81 L11 57 C7 55 4 58 5 62 L17 83 Z"/>' +
-        '<path class="rc-bird-tail rc-bird-tail2" d="M57 85 L5 75 C2 75 0 78 1 81 L15 92 Z"/>' +
-        '<path class="rc-bird-tail" d="M57 89 L3 91 C1 92 0 95 2 97 L17 98 Z"/>' +
-        '<path class="rc-bird-tail rc-bird-tail2" d="M57 93 L9 107 C7 109 8 112 11 112 L25 100 Z"/>' +
-        '<path class="rc-bird-tail" d="M57 96 L21 117 C19 120 22 123 25 121 L35 104 Z"/>' +
+        '<polygon class="rc-fc rc-f3" points="57,82 36,63 9,58"/>' +
+        '<polygon class="rc-fc rc-f2" points="57,82 9,58 30,77"/>' +
+        '<polygon class="rc-fc rc-f2" points="57,86 31,74 4,77"/>' +
+        '<polygon class="rc-fc rc-f4" points="57,86 4,77 29,88"/>' +
+        '<polygon class="rc-fc rc-f3" points="57,90 30,84 3,93"/>' +
+        '<polygon class="rc-fc rc-f2" points="57,90 3,93 30,98"/>' +
+        '<polygon class="rc-fc rc-f2" points="57,93 30,95 9,109"/>' +
+        '<polygon class="rc-fc rc-f3" points="57,93 9,109 36,107"/>' +
+        '<polygon class="rc-fc rc-f4" points="57,96 36,102 22,119"/>' +
+        '<polygon class="rc-fc rc-f2" points="57,96 22,119 44,114"/>' +
+        '<polygon class="rc-fc rc-f1" points="57,80 46,89 57,98"/>' +
       '</g>' +
       '<g class="rc-p-core">' +
-        '<g class="rc-p-wingfar rc-wing-far"><path class="rc-bird-wing rc-bird-wingfar" d="M106 64 C94 38 72 20 42 12 C62 32 80 54 94 74 C99 79 105 72 106 64 Z"/></g>' +
+        '<g class="rc-p-wingfar rc-wing-far">' +
+          '<polygon class="rc-fc rc-f1" points="78,44 42,12 56,15"/>' +
+          '<polygon class="rc-fc rc-f0" points="78,44 56,15 72,24"/>' +
+          '<polygon class="rc-fc rc-f2" points="78,44 72,24 88,38"/>' +
+          '<polygon class="rc-fc rc-f1" points="78,44 88,38 100,52"/>' +
+          '<polygon class="rc-fc rc-f0" points="78,44 100,52 106,64"/>' +
+          '<polygon class="rc-fc rc-f1" points="78,44 106,64 95,75"/>' +
+          '<polygon class="rc-fc rc-f2" points="78,44 95,75 83,64"/>' +
+          '<polygon class="rc-fc rc-f0" points="78,44 83,64 71,50"/>' +
+          '<polygon class="rc-fc rc-f1" points="78,44 71,50 58,32"/>' +
+          '<polygon class="rc-fc rc-f0" points="78,44 58,32 42,12"/>' +
+        '</g>' +
         '<g class="rc-p-body">' +
-          '<path class="rc-bird-body" d="M50 86 C56 66 86 55 116 57 C140 58 158 67 163 79 C168 91 161 103 145 109 C118 118 76 113 57 100 C50 95 48 91 50 86 Z"/>' +
-          '<path class="rc-bird-belly" d="M62 99 C84 110 118 113 140 106 C118 112 84 109 66 103 Z"/>' +
+          '<polygon class="rc-fc rc-f4" points="52,84 64,68 88,74"/>' +
+          '<polygon class="rc-fc rc-f5" points="64,68 86,58 88,74"/>' +
+          '<polygon class="rc-fc rc-fgd" points="86,58 110,56 112,72"/>' +
+          '<polygon class="rc-fc rc-f4" points="86,58 112,72 88,74"/>' +
+          '<polygon class="rc-fc rc-f5" points="110,56 134,59 136,80"/>' +
+          '<polygon class="rc-fc rc-f4" points="110,56 136,80 112,72"/>' +
+          '<polygon class="rc-fc rc-f4" points="134,59 152,66 136,80"/>' +
+          '<polygon class="rc-fc rc-f5" points="152,66 162,76 136,80"/>' +
+          '<polygon class="rc-fc rc-f4" points="162,76 136,80 164,88"/>' +
+          '<polygon class="rc-fc rc-f3" points="136,80 146,94 164,88"/>' +
+          '<polygon class="rc-fc rc-f3" points="88,74 112,72 122,94"/>' +
+          '<polygon class="rc-fc rc-f2" points="88,74 122,94 96,94"/>' +
+          '<polygon class="rc-fc rc-f3" points="112,72 136,80 146,94"/>' +
+          '<polygon class="rc-fc rc-f2" points="112,72 146,94 122,94"/>' +
+          '<polygon class="rc-fc rc-f3" points="52,84 88,74 76,92"/>' +
+          '<polygon class="rc-fc rc-f2" points="76,92 88,74 96,94"/>' +
+          '<polygon class="rc-fc rc-f2" points="52,84 76,92 58,100"/>' +
+          '<polygon class="rc-fc rc-f1" points="58,100 76,92 74,110"/>' +
+          '<polygon class="rc-fc rc-f1" points="74,110 76,92 96,94"/>' +
+          '<polygon class="rc-fc rc-f0" points="74,110 96,94 98,115"/>' +
+          '<polygon class="rc-fc rc-f1" points="98,115 96,94 122,94"/>' +
+          '<polygon class="rc-fc rc-f0" points="98,115 122,94 122,114"/>' +
+          '<polygon class="rc-fc rc-f1" points="122,114 122,94 146,94"/>' +
+          '<polygon class="rc-fc rc-f0" points="122,114 146,94 144,108"/>' +
+          '<polygon class="rc-fc rc-f1" points="144,108 146,94 156,100"/>' +
+          '<polygon class="rc-fc rc-f2" points="156,100 146,94 164,88"/>' +
         '</g>' +
         '<g class="rc-p-wingnear rc-wing-near">' +
-          '<path class="rc-bird-wing" d="M98 68 C82 32 52 8 12 2 C40 26 64 52 80 80 C86 88 96 80 98 68 Z"/>' +
-          '<path class="rc-bird-featherline" d="M84 74 C66 50 44 28 22 12"/>' +
-          '<path class="rc-bird-featherline" d="M90 80 C74 58 54 38 34 24"/>' +
-          '<path class="rc-bird-goldedge" d="M98 68 C82 32 52 8 12 2"/>' +
+          '<polygon class="rc-fc rc-f4" points="96,56 12,2 93,60"/>' +
+          '<polygon class="rc-fc rc-f3" points="12,2 20,14 93,60"/>' +
+          '<polygon class="rc-fc rc-f3" points="93,60 20,14 90,64"/>' +
+          '<polygon class="rc-fc rc-f4" points="20,14 28,28 90,64"/>' +
+          '<polygon class="rc-fc rc-f4" points="90,64 28,28 87,68"/>' +
+          '<polygon class="rc-fc rc-f3" points="28,28 38,42 87,68"/>' +
+          '<polygon class="rc-fc rc-f3" points="87,68 38,42 84,71"/>' +
+          '<polygon class="rc-fc rc-f4" points="38,42 50,54 84,71"/>' +
+          '<polygon class="rc-fc rc-f4" points="84,71 50,54 82,74"/>' +
+          '<polygon class="rc-fc rc-f3" points="50,54 63,64 82,74"/>' +
+          '<polygon class="rc-fc rc-f3" points="82,74 63,64 80,77"/>' +
+          '<polygon class="rc-fc rc-f4" points="63,64 76,72 80,77"/>' +
+          '<polygon class="rc-fc rc-f4" points="80,77 76,72 79,80"/>' +
+          '<polygon class="rc-fc rc-f3" points="76,72 86,80 79,80"/>' +
+          '<polygon class="rc-fc rc-f3" points="79,80 86,80 88,86"/>' +
+          '<polygon class="rc-fc rc-f5" points="68,38 98,66 86,46"/>' +
+          '<polygon class="rc-fc rc-f4" points="68,38 86,46 66,28"/>' +
+          '<polygon class="rc-fc rc-f5" points="68,38 66,28 44,13"/>' +
+          '<polygon class="rc-fc rc-f6" points="68,38 44,13 12,2"/>' +
+          '<polygon class="rc-fc rc-f5" points="68,38 12,2 34,22"/>' +
+          '<polygon class="rc-fc rc-f4" points="68,38 34,22 54,38"/>' +
+          '<polygon class="rc-fc rc-fgd" points="68,38 54,38 74,54"/>' +
+          '<polygon class="rc-fc rc-f4" points="68,38 74,54 98,66"/>' +
+          '<path class="rc-bird-goldedge" d="M98 66 L86 46 L66 28 L44 13 L12 2"/>' +
         '</g>' +
         '<g class="rc-p-head">' +
-          '<path class="rc-bird-hackle" d="M147 72 L143 85 L149 82 L148 91 L154 84 L157 93 L161 83 L167 87 L165 74 C159 69 151 68 147 72 Z"/>' +
-          '<path class="rc-bird-head" d="M146 47 C149 39 155 34 162 33 C157 39 156 43 157 48 Z"/>' +
-          '<circle class="rc-bird-head" cx="157" cy="58" r="15.5"/>' +
-          '<path class="rc-bird-beak" d="M169 50 C180 52 190 58 197 66 C189 69 178 68 170 63 C167 59 166 54 169 50 Z"/>' +
+          '<polygon class="rc-fc rc-f2" points="147,67 168,82 160,90"/>' +
+          '<polygon class="rc-fc rc-f1" points="147,67 160,90 148,78"/>' +
+          '<polygon class="rc-fc rc-f3" points="148,72 154,75 149,86"/>' +
+          '<polygon class="rc-fc rc-f2" points="154,75 161,79 157,90"/>' +
+          '<polygon class="rc-fc rc-f3" points="161,79 168,82 164,91"/>' +
+          '<polygon class="rc-fc rc-f5" points="147,46 153,36 157,45"/>' +
+          '<polygon class="rc-fc rc-f4" points="157,45 153,36 162,36"/>' +
+          '<polygon class="rc-fc rc-f5" points="146,50 150,42 153,47"/>' +
+          '<polygon class="rc-fc rc-f6" points="150,42 158,38 153,47"/>' +
+          '<polygon class="rc-fc rc-f5" points="158,38 165,39 163,49"/>' +
+          '<polygon class="rc-fc rc-f4" points="158,38 163,49 153,47"/>' +
+          '<polygon class="rc-fc rc-f5" points="165,39 170,44 163,49"/>' +
+          '<polygon class="rc-fc rc-f4" points="170,44 172,53 163,49"/>' +
+          '<polygon class="rc-fc rc-f4" points="172,53 171,63 164,62"/>' +
+          '<polygon class="rc-fc rc-f3" points="172,53 164,62 163,49"/>' +
+          '<polygon class="rc-fc rc-f3" points="171,63 166,71 164,62"/>' +
+          '<polygon class="rc-fc rc-f2" points="166,71 157,72 164,62"/>' +
+          '<polygon class="rc-fc rc-f2" points="157,72 152,66 164,62"/>' +
+          '<polygon class="rc-fc rc-f2" points="157,72 149,70 152,66"/>' +
+          '<polygon class="rc-fc rc-f3" points="149,70 144,61 152,66"/>' +
+          '<polygon class="rc-fc rc-f3" points="144,61 144,54 155,58"/>' +
+          '<polygon class="rc-fc rc-f4" points="144,54 146,50 153,47"/>' +
+          '<polygon class="rc-fc rc-f3" points="146,50 153,47 155,58"/>' +
+          '<polygon class="rc-fc rc-f4" points="153,47 163,49 155,58"/>' +
+          '<polygon class="rc-fc rc-f3" points="163,49 164,62 155,58"/>' +
+          '<polygon class="rc-fc rc-f2" points="155,58 164,62 152,66"/>' +
+          '<polygon class="rc-fc rc-f3" points="155,58 152,66 144,61"/>' +
+          '<polygon class="rc-fc rc-f6" points="168,48 184,51 177,59"/>' +
+          '<polygon class="rc-fc rc-f5" points="184,51 198,60 177,59"/>' +
+          '<polygon class="rc-fc rc-f4" points="177,59 198,60 185,67"/>' +
+          '<polygon class="rc-fc rc-f5" points="168,48 177,59 169,61"/>' +
+          '<polygon class="rc-fc rc-f3" points="169,61 177,59 185,67"/>' +
           '<g class="rc-p-eye"><circle class="rc-bird-eye" cx="161" cy="55" r="2.7"/><circle class="rc-bird-eyeshine" cx="162" cy="54" r="0.9"/></g>' +
         '</g>' +
       '</g>' +

@@ -15,14 +15,21 @@
    tail at its base, legs at the hip (transform-box: fill-box). The folded
    pose below is the resting/perched pose; the flyer bird is driven by JS
    inline transforms, the perched bird by the idle animations further down. */
-.rc-bird-body, .rc-bird-head, .rc-bird-hackle, .rc-bird-tail { fill: #12263f; }
-.rc-bird-tail2 { fill: #1a3355; }
-.rc-bird-belly { fill: #0b1828; opacity: .55; }
-.rc-bird-wing { fill: #1d3a5f; }
-.rc-bird-wingfar { fill: #101f33; }
-.rc-bird-featherline { fill: none; stroke: #0e1a2b; stroke-width: 1.4; opacity: .45; stroke-linecap: round; }
+/* Faceted geometric raven: every part is flat-shaded navy polygons
+   (rc-f0 deepest .. rc-f7 palest steel, rc-fg a gold accent facet),
+   each facet edged with a fine gold stroke at low opacity. */
+.rc-fc { stroke: #c9a45c; stroke-opacity: .42; stroke-width: .7; stroke-linejoin: round; }
+.rc-f0 { fill: #081120; }
+.rc-f1 { fill: #0e1a2b; }
+.rc-f2 { fill: #12263f; }
+.rc-f3 { fill: #1a3355; }
+.rc-f4 { fill: #1d3a5f; }
+.rc-f5 { fill: #274a75; }
+.rc-f6 { fill: #33598c; }
+.rc-f7 { fill: #48699c; }
+.rc-fg { fill: #c9a45c; }
+.rc-fgd { fill: #a8853f; }
 .rc-bird-goldedge { fill: none; stroke: #c9a45c; stroke-width: 2; opacity: .8; stroke-linecap: round; }
-.rc-bird-beak { fill: #c9a45c; }
 .rc-bird-eye  { fill: #c9a45c; }
 .rc-bird-eyeshine { fill: #ffffff; opacity: .85; }
 .rc-bird-leg { fill: none; stroke: #c9a45c; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
