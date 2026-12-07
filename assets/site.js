@@ -164,6 +164,21 @@
        starts, nothing plays. */
     var music = new Audio('assets/deck-the-halls.mp3');
     music.preload = 'auto';
+    music.load();
+    /* iOS Safari ignores audio preload, so warm the file with a fetch
+       the moment the page opens and swap in the downloaded copy: the
+       first tap then plays instantly instead of waiting on buffering.
+       Any failure silently leaves the normal URL in place. */
+    try {
+      fetch('assets/deck-the-halls.mp3').then(function(r){
+        if (!r.ok) return null;
+        return r.blob();
+      }).then(function(blob){
+        if (!blob || musicStarted || musicDone) return;
+        music.src = URL.createObjectURL(blob);
+        music.load();
+      }).catch(function(){});
+    } catch (e) {}
     music.volume = 0;
     var MUSIC_VOL = 0.18;
     var musicStarted = false, musicDone = false;
