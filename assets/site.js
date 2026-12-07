@@ -71,7 +71,7 @@
 
   /* Contact/application form — the site's real submission path:
      the form opens the visitor's own email app with the message filled in,
-     addressed to maxim@ravenadv.org. Nothing is stored on this site. */
+     addressed to sales@ravenadv.org. Nothing is stored on this site. */
   window.ravenMailtoUrl = function(to, name, business, message){
     return 'mailto:' + to +
       '?subject=' + encodeURIComponent('Website inquiry from ' + business) +
